@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Utility for text truncation (not used anymore but kept for future use) */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Enhanced animation for critical orders */
+@keyframes critical-pulse {
+  0%, 100% { 
+    transform: translateX(0) scale(1);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  25% { 
+    transform: translateX(-2px) scale(1.02);
+    box-shadow: 0 8px 15px -3px rgba(239, 68, 68, 0.3);
+  }
+  75% { 
+    transform: translateX(2px) scale(1.02);
+    box-shadow: 0 8px 15px -3px rgba(239, 68, 68, 0.3);
+  }
+}
+
+.critical-order {
+  animation: critical-pulse 1.5s ease-in-out infinite;
+}
+
+/* Ensure all cards have the same height */
+.order-card {
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+}
